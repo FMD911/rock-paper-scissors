@@ -1,3 +1,5 @@
+const WINNING_SCORE = 5;
+
 let humanScore = 0;
 let computerScore = 0;
 
@@ -28,11 +30,45 @@ function playRound(humanChoice, computerChoice) {
 // DOM elements
 const result = document.querySelector("#result");
 const score = document.querySelector("#score");
+const buttons = document.querySelectorAll("button");
+const resetBtn = document.querySelector("#reset");
 
 // update score display
 function updateScore() {
   score.textContent = `Human: ${humanScore} | Computer: ${computerScore}`;
 }
+
+// check if game is over
+function checkGameOver() {
+  if (humanScore === WINNING_SCORE || computerScore === WINNING_SCORE) {
+    const winner =
+      humanScore === WINNING_SCORE
+        ? "🎉 You win the game!"
+        : "💀 Computer wins the game!";
+
+    result.textContent = winner;
+
+    buttons.forEach((btn) => {
+      if (btn.id !== "reset") {
+        btn.disabled = true;
+      }
+    });
+  }
+}
+
+// reset game
+resetBtn.addEventListener("click", () => {
+  humanScore = 0;
+  computerScore = 0;
+
+  updateScore();
+
+  result.textContent = "Make your move!";
+
+  buttons.forEach((btn) => {
+    btn.disabled = false;
+  });
+});
 
 // button events
 document.querySelector("#rock").addEventListener("click", () => {
@@ -41,6 +77,7 @@ document.querySelector("#rock").addEventListener("click", () => {
 
   result.textContent = `You chose rock. Computer chose ${computerChoice}. ${outcome}`;
   updateScore();
+  checkGameOver();
 });
 
 document.querySelector("#paper").addEventListener("click", () => {
@@ -49,6 +86,7 @@ document.querySelector("#paper").addEventListener("click", () => {
 
   result.textContent = `You chose paper. Computer chose ${computerChoice}. ${outcome}`;
   updateScore();
+  checkGameOver();
 });
 
 document.querySelector("#scissors").addEventListener("click", () => {
@@ -57,4 +95,5 @@ document.querySelector("#scissors").addEventListener("click", () => {
 
   result.textContent = `You chose scissors. Computer chose ${computerChoice}. ${outcome}`;
   updateScore();
+  checkGameOver();
 });
