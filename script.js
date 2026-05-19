@@ -7,11 +7,6 @@ function getComputerChoice() {
   return choices[randomIndex];
 }
 
-function getHumanChoice() {
-  const choice = prompt("Rock, Paper, or Scissors?");
-  return choice.toLowerCase();
-}
-
 function playRound(humanChoice, computerChoice) {
   if (humanChoice === computerChoice) {
     return "It's a draw!";
@@ -30,34 +25,36 @@ function playRound(humanChoice, computerChoice) {
   return "You lose!";
 }
 
-function game() {
-  for (let i = 0; i < 5; i++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
+// DOM elements
+const result = document.querySelector("#result");
+const score = document.querySelector("#score");
 
-    console.log(`Round ${i + 1}`);
-    console.log(playRound(humanSelection, computerSelection));
-  }
-
-  console.log("Final Score:");
-  console.log("Human:", humanScore);
-  console.log("Computer:", computerScore);
+// update score display
+function updateScore() {
+  score.textContent = `Human: ${humanScore} | Computer: ${computerScore}`;
 }
 
-function game() {
-  humanScore = 0;
-  computerScore = 0;
+// button events
+document.querySelector("#rock").addEventListener("click", () => {
+  const computerChoice = getComputerChoice();
+  const outcome = playRound("rock", computerChoice);
 
-  for (let i = 0; i < 5; i++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
+  result.textContent = `You chose rock. Computer chose ${computerChoice}. ${outcome}`;
+  updateScore();
+});
 
-    console.log("Round " + (i + 1));
-    console.log("You:", humanSelection, "Computer:", computerSelection);
-    console.log(playRound(humanSelection, computerSelection));
-  }
+document.querySelector("#paper").addEventListener("click", () => {
+  const computerChoice = getComputerChoice();
+  const outcome = playRound("paper", computerChoice);
 
-  console.log("Final Score:");
-  console.log("Human:", humanScore);
-  console.log("Computer:", computerScore);
-}
+  result.textContent = `You chose paper. Computer chose ${computerChoice}. ${outcome}`;
+  updateScore();
+});
+
+document.querySelector("#scissors").addEventListener("click", () => {
+  const computerChoice = getComputerChoice();
+  const outcome = playRound("scissors", computerChoice);
+
+  result.textContent = `You chose scissors. Computer chose ${computerChoice}. ${outcome}`;
+  updateScore();
+});

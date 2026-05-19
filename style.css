@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #2c3e50);
+  color: white;
+}
+
+.container {
+  text-align: center;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#rock {
+  background: #888;
+  color: white;
+}
+
+#paper {
+  background: white;
+  color: black;
+}
+
+#scissors {
+  background: #e74c3c;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
